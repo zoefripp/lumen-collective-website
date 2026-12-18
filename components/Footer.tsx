@@ -6,7 +6,7 @@ import Logo from "./Logo";
 export default function Footer() {
   // The hidden staff tools section (/tools) has no public footer.
   const pathname = usePathname();
-  if (pathname.startsWith("/tools")) return null;
+  if (pathname.startsWith("/tools") || pathname.startsWith("/schema-quiz")) return null;
 
   return (
     <footer className="bg-cream border-t border-sage-soft">

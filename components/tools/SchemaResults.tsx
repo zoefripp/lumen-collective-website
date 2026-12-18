@@ -10,6 +10,8 @@ type Props = {
   answers: Answers;
   details: Details;
   form: FormDef;
+  // Client's own copy (the /schema-quiz page): wording speaks to them.
+  forClient?: boolean;
 };
 
 export const BAND_STYLE: Record<SchemaResult["band"], { bar: string; label: string }> = {
@@ -36,7 +38,7 @@ export function participantResultsForm(form: FormDef, field: SchemaResultsField)
   };
 }
 
-export default function SchemaResults({ field, answers, details, form }: Props) {
+export default function SchemaResults({ field, answers, details, form, forClient }: Props) {
   const [busy, setBusy] = useState(false);
   const results = schemaResults(answers);
   const byId = new Map(results.map((item) => [item.schema.id, item]));
@@ -146,10 +148,16 @@ export default function SchemaResults({ field, answers, details, form }: Props) 
         disabled={busy}
         className="mt-5 w-full rounded-xl border-2 border-teal px-6 py-4 font-semibold text-teal disabled:opacity-50"
       >
-        {busy ? "Preparing…" : `Download results for ${details.participant.trim() || "the participant"}`}
+        {busy
+          ? "Preparing…"
+          : forClient
+            ? "Download a copy of my results"
+            : `Download results for ${details.participant.trim() || "the participant"}`}
       </button>
       <p className="mt-2 text-center text-xs text-muted">
-        A clean copy of these results to give them, with no notes or coach prompts. Opens the share sheet to AirDrop, print or message it.
+        {forClient
+          ? "A PDF of your chart and patterns to keep."
+          : "A clean copy of these results to give them, with no notes or coach prompts. Opens the share sheet to AirDrop, print or message it."}
       </p>
     </div>
   );

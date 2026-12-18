@@ -186,6 +186,11 @@ export async function buildPdf(input: PdfInput): Promise<Uint8Array> {
     ["Recovery Coach", details.coach],
     ["Date", formatDate(details.date)],
   ];
+  // Worksheets that leave out blanks also leave out an empty coach name
+  // (the client's own copy from /schema-quiz has none).
+  if (form.hideEmpty) {
+    for (let index = detailRows.length - 1; index >= 0; index--) if (!detailRows[index][1]) detailRows.splice(index, 1);
+  }
   const columnWidth = CONTENT_WIDTH / detailRows.length;
   const detailsTop = y;
   let detailsBottom = y;

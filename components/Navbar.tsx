@@ -17,7 +17,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  if (pathname.startsWith("/tools")) return null;
+  if (pathname.startsWith("/tools") || pathname.startsWith("/schema-quiz")) return null;
 
   return (
     <nav className="bg-cream sticky top-0 z-50 border-b border-sage-soft">
